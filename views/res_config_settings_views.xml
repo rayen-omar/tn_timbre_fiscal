@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stamp.tax</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Positionnement après le bloc des factures clients (invoicing_settings) -->
+            <xpath expr="//block[@id='invoicing_settings']" position="after">
+                <block title="Timbre Fiscal Tunisie" id="tn_timbre_fiscal_settings">
+                    <setting id="stamp_tax_enabled_setting" string="Timbre Fiscal Tunisie" help="Activer et configurer le timbre fiscal tunisien (achat et vente) via le moteur de taxe natif.">
+                        <field name="stamp_tax_enabled"/>
+                        <div invisible="not stamp_tax_enabled" class="content-group mt-2">
+                            <div class="row mt-2">
+                                <label for="stamp_tax_amount" class="col-lg-4 o_light_label" string="Montant du Timbre (TND)"/>
+                                <field name="stamp_tax_amount" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt-2">
+                                <label for="stamp_tax_account_purchase_id" class="col-lg-4 o_light_label" string="Compte Timbre (Achats)"/>
+                                <field name="stamp_tax_account_purchase_id" class="col-lg-8" domain="[('company_ids', 'in', company_id), ('account_type', 'in', ['expense', 'liability_current'])]"/>
+                            </div>
+                            <div class="row mt-2">
+                                <label for="stamp_tax_account_sale_id" class="col-lg-4 o_light_label" string="Compte Timbre (Ventes)"/>
+                                <field name="stamp_tax_account_sale_id" class="col-lg-8" domain="[('company_ids', 'in', company_id), ('account_type', '=', 'liability_current')]"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
